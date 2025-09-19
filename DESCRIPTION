@@ -1,7 +1,7 @@
 Package: zefix
 Type: Package
 Title: Download Zefix Data
-Version: 0.1.1
+Version: 0.1.4
 Author: person(given = "Samuel",
              family = "Meichtry",
              role = c("auth","cre"),

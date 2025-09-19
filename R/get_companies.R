@@ -8,10 +8,11 @@
 #' @examples
 #' municipality_id  = 248 # Zürich
 #' df_zurich <- get_companies(municipality_id  = 248) # Zürich
+#' df_zurich <- get_companies(municipality_id  = 248, force = TRUE) # Zürich
 #' df_leuk   <- get_companies(municipality_id  = 2577) # Leuk
 #' df_leukerbad <- get_companies(municipality_id  = 2578) # Leukerbad
 #' df_zug <- get_companies(municipality_id  = 483) #Zug
-get_companies <- function(municipality_id, verbose = FALSE){
+get_companies <- function(municipality_id, verbose = FALSE, force = FALSE){
   if(!exists("coms")) coms <<- get_municipalities()
 
   filename <- coms %>% filter(id == municipality_id ) %>% pull(file)
@@ -19,7 +20,7 @@ get_companies <- function(municipality_id, verbose = FALSE){
 
   if(!dir.exists(dirname(filename))) dir.create(dirname(filename), recursive = TRUE)
 
-  if(file.exists(filename)){
+  if(!force && file.exists(filename)){
     message(" exists")
     result <- readRDS(filename)
     return(result)
@@ -43,7 +44,8 @@ get_companies <- function(municipality_id, verbose = FALSE){
       languageKey = "de",
       maxEntries = max_entries,
       offset = offset,
-      legalSeats = list(municipality_id )
+      legalSeats = list(municipality_id ),
+      activeOnly = FALSE
     )
 
     # Anfrage senden

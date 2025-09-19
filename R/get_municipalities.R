@@ -18,7 +18,7 @@ get_municipalities <- function(){
     data <- jsonlite::fromJSON(
               httr::content(response, type = "text", encoding = "UTF-8")) %>%
               as_tibble() %>%
-              mutate(file = paste0("../zefix_data/",canton, "/", id,"_", name))
+              mutate(file = paste0("../zefix_data/",canton, "/", id,"_", gsub("\\/", "-",name)))
 
   } else {
     data <- NULL
